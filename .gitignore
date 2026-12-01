@@ -1,0 +1,4 @@
+inputs/*
+*.pyc
+.venv/
+.mypy_cache/
