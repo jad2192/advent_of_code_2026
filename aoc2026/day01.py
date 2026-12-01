@@ -4,8 +4,8 @@ from aoc2026 import load_input
 def sort_ids_by_count(id_list: list[str]) -> list[str]:
     counter: dict[str, int] = {}
     for id_ in id_list:
-        counter[id_] = 1 if id_ not in counter else counter[id_] + 1
-    return sorted(list(counter), key=lambda v: -counter[v])
+        counter[id_] = counter.get(id_, 0) + 1
+    return sorted(counter, key=counter.get, reverse=True)
 
 
 def id_mults(id_list: list[str]) -> tuple[int, int]:
