@@ -5,7 +5,7 @@ def sort_ids_by_count(id_list: list[str]) -> list[str]:
     counter: dict[str, int] = {}
     for id_ in id_list:
         counter[id_] = counter.get(id_, 0) + 1
-    return sorted(counter, key=counter.get, reverse=True)
+    return sorted(counter, key=counter.get, reverse=True)  # type: ignore
 
 
 def id_mults(id_list: list[str]) -> tuple[int, int]:
