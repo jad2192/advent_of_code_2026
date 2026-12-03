@@ -19,8 +19,8 @@ class ForestGrid:
         upper_left_cands = {z for z in self.tree_loci if z.real < self.width - 1 and z.imag < self.height - 1}
         if not rotated:
             for z in upper_left_cands:
-                max_len = min(self.width - z.real, self.height - z.imag)  # technically max_len + 1
-                self.squares.update({(z, l) for l in range(1, int(max_len)) if self._is_square(z, complex(l, 0))})
+                pos_lens = [int(t.real - z.real) for t in self.tree_loci if t.imag == z.imag and t.real > z.real]
+                self.squares.update({(z, l) for l in pos_lens if self._is_square(z, complex(l, 0))})
         else:
             for z in upper_left_cands:
                 # get possible rotation vectors (upper-left to clockwise next corner)
