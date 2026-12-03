@@ -37,7 +37,7 @@ class ForestGrid:
 
 # Solution
 test_forests = [ForestGrid(load_input(3, f"test{k}")) for k in range(1, 5)]
-for k, expected in [(1, 2)]:  # [(0, 1), (1, 2), (2, 5), (3, 30)]:
+for k, expected in [(0, 1), (1, 2), (2, 5), (3, 30)]:
     assert test_forests[k].count_squares() == expected
 test_rotated = ForestGrid(load_input(3, "test5"))
 assert test_rotated.count_squares(rotated=True) == 5
