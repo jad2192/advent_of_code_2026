@@ -94,4 +94,4 @@ assert test_array.find_center_id() == "6"
 assert test_array.get_coord_point(11 + 20j, 10 + 22j, 12 + 20j, "7") == 12 + 22j
 light_array = LightArray(load_input(6, "main"))
 print(f"Part 1: {light_array.find_center_id()}")
-print(f"Part 1: {light_array.get_coord_point(47+30j, 29+59j, 56+35j, '2026')}")
+print(f"Part 2: {light_array.get_coord_point(47+30j, 29+59j, 56+35j, '2026')}")
