@@ -87,10 +87,10 @@ class ShovelMap:
         self.loci = sorted(self.loci_set)  # order them now so we can reference for cooefficients:
         row_vectors: list[list[complex]] = [[0 + 0j] * len(self.loci) for _ in range(len(self.equations))]
         target_vector: list[complex] = [0 + 0j] * len(self.equations)
-        for r, eq in enumerate(self.equations):
-            target_vector[r] = eq.val
-            for locus, coeff in zip(eq.vars, eq.coeffs):
-                row_vectors[r][self.loci.index(locus)] = coeff
+        for r, eq in enumerate(self.equations):  # type: ignore
+            target_vector[r] = eq.val  # type: ignore
+            for locus, coeff in zip(eq.vars, eq.coeffs):  # type: ignore
+                row_vectors[r][self.loci.index(locus)] = coeff  # type: ignore
         self.matrix_eq = MatrixEq(row_vectors, target_vector)
         self.solved = False
 
