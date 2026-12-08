@@ -21,6 +21,7 @@ class PassPasswordWordGenerator:
 
     def _get_pw_at_ix(self, pw_ix: int) -> str:
         steps, pw_ix = self._get_step_and_step_ix(pw_ix)
+        # Recursion relation, at step N, the k-th character is: 2N - 2 - k
         while steps > 0:
             prev_ix = 2 * steps - 2 - pw_ix
             steps, pw_ix = self._get_step_and_step_ix(prev_ix)
